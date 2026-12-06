@@ -1,0 +1,23 @@
+---
+name: intent-map
+description: Generate a live, ephemeral two-way map of use cases, specs, built status, proven evidence, and gaps directly in chat without creating stale files.
+disable-model-invocation: true
+---
+
+# Intent Map
+
+Produce an accurate, live status view of what a project delivers, what is built, what is proven by evidence, and where gaps exist in both directions.
+
+## Rules
+
+1. **Ephemeral by default.** Print the map directly in the conversation. Do **not** create or overwrite a static `map.md` or `use-cases/README.md` unless the user explicitly asks to save it (e.g. `--save`), because static maps go stale as soon as the next commit lands.
+2. **Read actual sources, never stale status notes.** Inspect:
+   - `intent.md` (if present) and all `UC-*.md` files
+   - Linked specs, playbooks, plans, workflows, and test/check scripts
+   - Recorded rows in `## Evidence` (or legacy `evidence.md`)
+3. **Output four concise sections in plain language:**
+   - **Use cases (Built vs. Proven):** for each UC: status (`proposed`/`approved`/`closed`), one-line outcome, what is built, and what is *actually proven* based strictly on recorded `met`/`partly`/`missed`/`not verifiable` verdicts.
+   - **Direction A — Criteria without a spec, plan, or evidence:** intent/UC criteria that lack an implementing spec/deliverable or lack recorded evidence.
+   - **Direction B — Specs, workflows, or deliverables without a use case:** existing specs/major artifacts not linked to any UC.
+   - **Hygiene warnings:** approved files still containing unresolved `(proposal)`/`(Vorschlag)` markers, criteria missing verifiable evidence types, or stale review dates.
+4. Keep existing document status values unchanged; `/intent-map` is strictly read-only unless `--save` is requested.

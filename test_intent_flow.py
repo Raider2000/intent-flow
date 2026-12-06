@@ -1,3 +1,4 @@
+import json
 import re
 import subprocess
 import tempfile
@@ -7,7 +8,10 @@ from pathlib import Path
 import install
 
 ROOT = Path(__file__).resolve().parent
-SKILL_DIR = ROOT / "skill" / "intent-flow"
+SKILLS_DIR = ROOT / "skills"
+CORE_SKILL_DIR = SKILLS_DIR / "intent-flow"
+EXPECTED_SKILLS = ("intent-flow", "intent-grill-me", "intent-scout", "intent-check", "intent-map")
+EXPLICIT_SKILLS = ("intent-grill-me", "intent-scout", "intent-check", "intent-map")
 
 
 class RepoTest(unittest.TestCase):
@@ -15,64 +19,93 @@ class RepoTest(unittest.TestCase):
         done = subprocess.run(["git", "check-ignore", "-q", "private/x/intent.md"], cwd=ROOT)
         self.assertEqual(done.returncode, 0)
 
-    def test_skill_has_frontmatter_name(self):
-        text = (SKILL_DIR / "SKILL.md").read_text("utf-8")
-        self.assertTrue(text.startswith("---\nname: intent-flow\n"))
+    def test_all_toolbox_skills_have_valid_frontmatter(self):
+        for name in EXPECTED_SKILLS:
+            skill_md = SKILLS_DIR / name / "SKILL.md"
+            self.assertTrue(skill_md.is_file(), name)
+            text = skill_md.read_text("utf-8")
+            self.assertTrue(text.startswith(f"---\nname: {name}\n"), name)
+            self.assertIn("\ndescription:", text, name)
+            if name in EXPLICIT_SKILLS:
+                self.assertIn("disable-model-invocation: true", text, name)
 
-    def test_templates_exist(self):
-        for name in ("intent", "use-case", "evidence", "ideas"):
-            self.assertTrue((SKILL_DIR / "templates" / f"{name}.md").is_file(), name)
-
-    def test_templates_carry_status_values(self):
-        templates = SKILL_DIR / "templates"
-        self.assertIn("proposed", (templates / "use-case.md").read_text("utf-8"))
-        self.assertIn("not verifiable", (templates / "evidence.md").read_text("utf-8"))
-
+    def test_templates_exist_and_carry_embedded_sections(self):
+        templates = CORE_SKILL_DIR / "templates"
+        for name in ("intent", "use-case"):
+            self.assertTrue((templates / f"{name}.md").is_file(), name)
+        uc_text = (templates / "use-case.md").read_text("utf-8")
+        self.assertIn("proposed", uc_text)
+        self.assertIn("## Scout", uc_text)
+        self.assertIn("## Evidence", uc_text)
+        self.assertIn("not verifiable", uc_text)
 
     def test_skill_is_limited_to_projects_that_point_to_it(self):
-        text = (SKILL_DIR / "SKILL.md").read_text("utf-8")
+        text = (CORE_SKILL_DIR / "SKILL.md").read_text("utf-8")
         self.assertIn("applies only where instructions covering the current folder point to it", text)
         self.assertNotIn("projects.md", text)
 
     def test_skill_warns_about_transcript_archives(self):
-        text = (SKILL_DIR / "SKILL.md").read_text("utf-8")
+        text = (CORE_SKILL_DIR / "SKILL.md").read_text("utf-8")
         self.assertIn("session transcript", text)
 
     def test_skill_frontmatter_restricts_triggering(self):
-        text = (SKILL_DIR / "SKILL.md").read_text("utf-8")
+        text = (CORE_SKILL_DIR / "SKILL.md").read_text("utf-8")
         self.assertIn("ONLY when instructions covering the current folder point to intent-flow", text)
 
     def test_skill_prevents_bundled_approval_and_unresolved_proposals(self):
-        text = (SKILL_DIR / "SKILL.md").read_text("utf-8")
-        self.assertIn("Never bundle approval", text)
-        self.assertIn("unresolved", text)
+        core = (CORE_SKILL_DIR / "SKILL.md").read_text("utf-8")
+        grill = (SKILLS_DIR / "intent-grill-me" / "SKILL.md").read_text("utf-8")
+        self.assertIn("Never bundle approval", core)
+        self.assertIn("Never bundle approval", grill)
+        self.assertIn("unresolved", grill)
+        self.assertIn("Never offer a pre-recommended", grill)
+
+    def test_plugin_manifest_is_valid_and_clean(self):
+        manifest = ROOT / ".claude-plugin" / "plugin.json"
+        self.assertTrue(manifest.is_file())
+        raw = manifest.read_text("utf-8")
+        self.assertNotIn("@", raw)
+        data = json.loads(raw)
+        self.assertEqual(data["name"], "intent-flow")
+        self.assertEqual(data["skills"], "./skills/")
+        self.assertIn("version", data)
 
 
 class PublicTreeTest(unittest.TestCase):
     EXAMPLE = ROOT / "examples" / "tool-library"
-    DOCUMENTS = {"intent": "docs/intent/intent.md",
-                 "use-case": "docs/intent/use-cases/UC-01-borrow-a-tool.md",
-                 "evidence": "docs/intent/evidence.md",
-                 "ideas": "docs/intent/ideas.md"}
+    DOCUMENTS = {
+        "intent": "docs/intent/intent.md",
+        "use-case": "docs/intent/use-cases/UC-01-borrow-a-tool.md",
+    }
 
-    def tracked(self):
-        done = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True)
-        paths = [ROOT / name for name in done.stdout.decode("utf-8").split("\0") if name]
-        return [path for path in paths if path.is_file()]
+    def public_files(self):
+        excluded = (".git", "private", ".superpowers", "__pycache__")
+        files = []
+        for path in ROOT.rglob("*"):
+            if not path.is_file():
+                continue
+            rel = path.relative_to(ROOT).parts
+            if rel[0] in excluded:
+                continue
+            files.append(path)
+        return files
 
     def test_no_machine_paths_or_intranet_hosts(self):
-        for path in self.tracked():
+        for path in self.public_files():
             text = path.read_text("utf-8")
             for pattern in (r"[A-Z]:\\Users\\", r"\.intranet\."):
                 self.assertIsNone(re.search(pattern, text), f"{pattern} in {path}")
 
-    def test_example_follows_templates(self):
+    def test_example_follows_templates_and_includes_spec(self):
         for template, document in self.DOCUMENTS.items():
-            shape = (SKILL_DIR / "templates" / f"{template}.md").read_text("utf-8")
+            shape = (CORE_SKILL_DIR / "templates" / f"{template}.md").read_text("utf-8")
             text = (self.EXAMPLE / document).read_text("utf-8")
             for line in shape.splitlines():
                 if line.startswith("## ") or (line.startswith("| ") and "---" not in line):
                     self.assertIn(line, text, document)
+        self.assertTrue((self.EXAMPLE / "docs" / "specs" / "loan-and-return.md").is_file())
+        self.assertFalse((self.EXAMPLE / "docs" / "intent" / "evidence.md").exists())
+        self.assertFalse((self.EXAMPLE / "docs" / "intent" / "ideas.md").exists())
 
     def test_example_is_labelled_fictional(self):
         self.assertIn("fictional", (self.EXAMPLE / "README.md").read_text("utf-8"))
@@ -93,20 +126,31 @@ class InstallTest(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.home = Path(temp.name)
-        self.targets = [self.home / ".claude" / "CLAUDE.md",
-                        self.home / ".codex" / "AGENTS.md",
-                        self.home / ".gemini" / "GEMINI.md"]
+        self.targets = [
+            self.home / ".claude" / "CLAUDE.md",
+            self.home / ".codex" / "AGENTS.md",
+            self.home / ".gemini" / "GEMINI.md",
+        ]
 
     def write(self, path, data):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
 
-    def test_copies_skill_to_both_dirs(self):
+    def test_copies_all_skills_to_both_dirs(self):
         install.install(self.home)
         for base in (".claude", ".agents"):
-            skill = self.home / base / "skills" / "intent-flow"
-            self.assertTrue((skill / "SKILL.md").is_file(), base)
-            self.assertTrue((skill / "templates" / "intent.md").is_file(), base)
+            for name in EXPECTED_SKILLS:
+                self.assertTrue((self.home / base / "skills" / name / "SKILL.md").is_file(), f"{base}/{name}")
+            self.assertTrue((self.home / base / "skills" / "intent-flow" / "templates" / "intent.md").is_file(), base)
+
+    def test_prunes_stale_files_inside_updated_skill_only(self):
+        stale = self.home / ".claude" / "skills" / "intent-flow" / "templates" / "evidence.md"
+        sibling = self.home / ".claude" / "skills" / "unrelated-skill" / "SKILL.md"
+        self.write(stale, b"old")
+        self.write(sibling, b"keep me")
+        install.install(self.home)
+        self.assertFalse(stale.exists())
+        self.assertEqual(sibling.read_bytes(), b"keep me")
 
     def project_dir(self):
         path = self.home / "work" / "demo"
@@ -127,12 +171,26 @@ class InstallTest(unittest.TestCase):
         project = self.project_dir()
         install.install(self.home, project=project)
         text = (project / "AGENTS.md").read_text("utf-8")
-        for part in ("intent-flow", "docs/intent", "English",
-                     "~/.claude/skills/intent-flow/SKILL.md",
-                     "closed (Check)", "proven (Map)"):
+        for part in (
+            "intent-flow",
+            "docs/intent",
+            "English",
+            "~/.claude/skills/intent-flow/SKILL.md",
+            "/intent-grill-me",
+            "/intent-scout",
+            "/intent-check",
+            "/intent-map",
+        ):
             self.assertIn(part, text)
         self.assertEqual((project / "CLAUDE.md").read_bytes(), b"@AGENTS.md\n")
         self.assertFalse(self.targets[0].exists())
+
+    def test_git_project_skips_bak_intent_file(self):
+        project = self.project_dir()
+        (project / ".git").mkdir()
+        self.write(project / "AGENTS.md", b"# Rules\n")
+        install.install(self.home, project=project)
+        self.assertFalse((project / "AGENTS.md.bak-intent").exists())
 
     def test_existing_claude_file_is_left_alone_with_note(self):
         project = self.project_dir()
@@ -185,8 +243,10 @@ class InstallTest(unittest.TestCase):
     def test_replaces_outdated_block_only(self):
         self.write(self.targets[0], b"before\n<!-- INTENT:BEGIN -->\nold\n<!-- INTENT:END -->\nafter\n")
         self.assertTrue(install.set_block(self.targets[0], "new"))
-        self.assertEqual(self.targets[0].read_bytes(),
-                         b"before\n<!-- INTENT:BEGIN -->\nnew\n<!-- INTENT:END -->\nafter\n")
+        self.assertEqual(
+            self.targets[0].read_bytes(),
+            b"before\n<!-- INTENT:BEGIN -->\nnew\n<!-- INTENT:END -->\nafter\n",
+        )
 
     def test_unclosed_marker_aborts_without_any_change(self):
         broken = b"<!-- INTENT:BEGIN -->\nhalf\n"

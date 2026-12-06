@@ -1,0 +1,29 @@
+---
+name: intent-check
+description: Audit a use case in an isolated read-only context by checking each criterion against upfront evidence and recording the strongest counter-argument and verdict.
+disable-model-invocation: true
+---
+
+# Intent Check
+
+Verify whether the **real-world outcome** of a use case was actually met—not merely whether code was built or tests pass.
+
+## Isolation rule
+
+Run the audit in a **context that did not build the work**:
+1. When subagent tools are available, spawn a **read-only reviewer subagent** and pass **only**:
+   - `intent.md` (if present) and `UC-<nn>-<name>.md`
+   - Raw evidence files/paths, git commit/tag/version, and test/run outputs
+   - Do **not** pass the builder's narrative, handoff justification, or summary of why criteria are met.
+2. If no subagent tool is available, ask the user to run `/intent-check` in a fresh conversation, or—if the user explicitly wants it in the current session—proceed and clearly label the result a **`self-check`**.
+
+## Audit rules
+
+- **Read-only.** Never modify code or data during Check. If verifying a criterion requires a productive run, stop and ask the owner for explicit approval of that scope.
+- For each criterion in `UC-<nn>-<name>.md`, record one row in its `## Evidence` table (or legacy `evidence.md`):
+  - **Criterion**: ID (`C1`, `C2`, …)
+  - **Evidence (reference, date, version)**: concrete artifact/log/notes/count with date and commit/version. A claim is not evidence. Evidence of a *different type* than fixed upfront cannot silently pass as `met`—report the mismatch and mark `not verifiable` (or `partly` if partial upfront evidence exists).
+  - **Strongest counter-argument**: the best case *against* the criterion being truly met (bias, sample size, missing condition, side effect). Mandatory on every row, even `met`.
+  - **Verdict**: `met`, `partly`, `missed`, or `not verifiable`.
+- **Separate Built vs. Proven:** Green unit/integration tests prove code, not the use case. Report what is built and what is intent-met separately.
+- **At most three Check rounds** per closing attempt; then present remaining open points to the owner, who decides whether to close (`Status: closed` with date and reason), fix, or drop a criterion.

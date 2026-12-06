@@ -1,6 +1,6 @@
-"""Install the intent-flow skill and, on request, a pointer to it. Safe to rerun.
+"""Install the intent-flow skill toolbox and, on request, a pointer to it. Safe to rerun.
 
-    python install.py                      copy the skill only
+    python install.py                      copy all skills only
     python install.py --project DIR        also enable it in DIR/AGENTS.md
     python install.py --personal DIR       enable it for DIR in your own instruction files
 """
@@ -8,7 +8,7 @@ import argparse
 import sys
 from pathlib import Path
 
-SKILL = Path(__file__).resolve().parent / "skill" / "intent-flow"
+SKILLS = Path(__file__).resolve().parent / "skills"
 BEGIN = "<!-- INTENT:BEGIN -->"
 END = "<!-- INTENT:END -->"
 SKILL_DIRS = (".claude/skills", ".agents/skills")
@@ -25,17 +25,18 @@ def pointer(scope, intents, language, confidential):
     base = "that folder" if scope else "the project root"
     storage = f"Intent documents live in `{intents}` (relative paths start at {base}) and are written in {language}."
     if confidential:
-        storage += " They are confidential: never into git, memory, shared/external knowledge bases or a web query (local single-user encrypted session archive only if explicitly accepted)."
+        storage += (" They are confidential: never into git, memory, shared/external knowledge bases or a web query"
+                    " (local single-user encrypted session archive only if explicitly accepted).")
     skill = f"the `intent-flow` skill (fallback: `~/{SKILL_DIRS[0]}/intent-flow/SKILL.md`)"
     lead = f"{inside} {skill} when:" if scope else f"{inside} {skill}.{verb} when:"
     return f"""{heading}
 
 {lead}
-- a new initiative or use case starts,
-- a spec or major deliverable is created or functionally changed,
-- work is reported finished,
-- a use case is to be closed (Check),
-- the user asks what a project does or what is proven (Map).
+- a new initiative or use case starts (`/intent-grill-me`, then `/intent-scout`),
+- a spec or major deliverable is created or functionally changed (name use case and criterion),
+- work is reported finished (report built vs. intent met separately),
+- a use case is to be closed (`/intent-check`),
+- you want a live status and gap view (`/intent-map`).
 
 {storage}"""
 
@@ -57,15 +58,40 @@ def _plan(path, body):
     return old, text.encode("utf-8")
 
 
-def set_block(path, body):
+def set_block(path, body, backup=True):
+    """Write managed block if changed; return True when written."""
     old, new = _plan(path, body)
     if old == new:
         return False
     path.parent.mkdir(parents=True, exist_ok=True)
-    if path.exists():
+    if backup and path.exists():
         path.with_name(path.name + ".bak-intent").write_bytes(old)
     path.write_bytes(new)
     return True
+
+
+def _sync_skill_dir(source_root, target_root):
+    """Copy `source_root` into `target_root` and prune stale files; return changed paths."""
+    changed = []
+    expected = set()
+    for source in sorted(p for p in source_root.rglob("*") if p.is_file()):
+        rel = source.relative_to(source_root)
+        expected.add(rel)
+        target = target_root / rel
+        data = source.read_bytes()
+        if not target.exists() or target.read_bytes() != data:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            changed.append(target)
+    if target_root.exists():
+        for existing in sorted((p for p in target_root.rglob("*") if p.is_file()), reverse=True):
+            if existing.relative_to(target_root) not in expected:
+                existing.unlink()
+                changed.append(existing)
+        for directory in sorted((p for p in target_root.rglob("*") if p.is_dir()), reverse=True):
+            if not any(directory.iterdir()):
+                directory.rmdir()
+    return changed
 
 
 def install(home, project=None, personal=None, intents="docs/intent",
@@ -88,15 +114,12 @@ def install(home, project=None, personal=None, intents="docs/intent",
         _plan(target, body)
 
     changed, notes = [], []
+    skill_dirs = sorted(p for p in SKILLS.iterdir() if p.is_dir())
     for base in SKILL_DIRS:
-        for source in sorted(p for p in SKILL.rglob("*") if p.is_file()):
-            target = home / base / "intent-flow" / source.relative_to(SKILL)
-            data = source.read_bytes()
-            if not target.exists() or target.read_bytes() != data:
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(data)
-                changed.append(target)
-    changed += [target for target in targets if set_block(target, body)]
+        for skill_dir in skill_dirs:
+            changed += _sync_skill_dir(skill_dir, home / base / skill_dir.name)
+    backup = bool(personal) or (bool(project) and not (Path(project) / ".git").exists())
+    changed += [target for target in targets if set_block(target, body, backup=backup)]
 
     if project:
         claude = Path(project) / "CLAUDE.md"
@@ -110,7 +133,7 @@ def install(home, project=None, personal=None, intents="docs/intent",
 
 
 def main(argv, home):
-    parser = argparse.ArgumentParser(description="Install the intent-flow skill.")
+    parser = argparse.ArgumentParser(description="Install the intent-flow skill toolbox.")
     where = parser.add_mutually_exclusive_group()
     where.add_argument("--project", type=Path, help="enable the flow in this project's AGENTS.md")
     where.add_argument("--personal", type=Path,

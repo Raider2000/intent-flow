@@ -1,0 +1,20 @@
+{
+  "name": "intent-flow",
+  "version": "0.2.0",
+  "description": "Outcome-driven skill toolbox above specs: /intent-grill-me, /intent-scout, /intent-check, /intent-map, and the lightweight intent-flow guardrail.",
+  "author": {
+    "name": "Daniel Schmitt"
+  },
+  "homepage": "https://github.com/Raider2000/intent-flow",
+  "repository": "https://github.com/Raider2000/intent-flow",
+  "license": "MIT",
+  "keywords": [
+    "intent-driven-development",
+    "spec-driven-development",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "ai-coding"
+  ],
+  "skills": "./skills/"
+}
