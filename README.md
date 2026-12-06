@@ -41,7 +41,7 @@ This copies the skill to both skill folders, adds a marked pointer block to the 
 
 Loading of the project pointer has been observed with the Claude Code and Antigravity command-line tools in a test project. In one temporary directory Claude Code did not load project instructions at all, so ask your agent once whether it sees the pointer. Other agents are untested.
 
-The flow only applies where a pointer says so. Installing the skill alone changes nothing in your other projects.
+The flow only applies where a pointer says so (or when you invoke it explicitly); the skill metadata restricts matching to pointed-to folders.
 
 ### Options
 
@@ -52,7 +52,7 @@ The flow only applies where a pointer says so. Installing the skill alone change
 | `--personal DIR` | Enable it for `DIR` in your own `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.gemini/GEMINI.md`. Use this when the folder's instruction files are shared with others |
 | `--intents PATH` | Where intent documents live (default `docs/intent`) |
 | `--language NAME` | Language of the intent documents (default English) |
-| `--confidential` | Tell the agent to keep intents out of git, memory, knowledge bases and web queries |
+| `--confidential` | Tell the agent to keep intents out of git, memory, shared/external knowledge bases and web queries |
 
 `--personal` manages one folder: a second call replaces the first. Running the installer again is safe. Before it changes an instruction file it saves a copy next to it (`.bak-intent`), and it stops without writing if the block markers are damaged.
 
@@ -67,7 +67,7 @@ To remove it, delete the block between `<!-- INTENT:BEGIN -->` and `<!-- INTENT:
 
 ## Confidential work
 
-`--confidential` is an instruction to the agent, not a technical barrier. If your tools keep or index session transcripts, anything the agent reads can end up there. Check that before you use it on sensitive material.
+`--confidential` is an instruction to the agent, not a technical barrier. If your tools keep or index session transcripts, anything the agent reads can end up there. A local, self-hosted single-user encrypted session archive is acceptable only if you explicitly accept that scope; otherwise exclude confidential paths before working on sensitive material.
 
 ## Maturity
 

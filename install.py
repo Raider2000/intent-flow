@@ -25,7 +25,7 @@ def pointer(scope, intents, language, confidential):
     base = "that folder" if scope else "the project root"
     storage = f"Intent documents live in `{intents}` (relative paths start at {base}) and are written in {language}."
     if confidential:
-        storage += " They are confidential: never into git, memory, a knowledge base or a web query."
+        storage += " They are confidential: never into git, memory, shared/external knowledge bases or a web query (local single-user encrypted session archive only if explicitly accepted)."
     skill = f"the `intent-flow` skill (fallback: `~/{SKILL_DIRS[0]}/intent-flow/SKILL.md`)"
     lead = f"{inside} {skill} when:" if scope else f"{inside} {skill}.{verb} when:"
     return f"""{heading}
@@ -33,7 +33,9 @@ def pointer(scope, intents, language, confidential):
 {lead}
 - a new initiative or use case starts,
 - a spec or major deliverable is created or functionally changed,
-- work is reported finished.
+- work is reported finished,
+- a use case is to be closed (Check),
+- the user asks what a project does or what is proven (Map).
 
 {storage}"""
 

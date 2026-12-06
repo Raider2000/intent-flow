@@ -1,6 +1,6 @@
 ---
 name: intent-flow
-description: Intent above specs. Use when a new initiative or use case starts, a spec or major deliverable is created or functionally changed, work is reported finished, a use case is to be closed, or the user asks what a project does, why, or what is proven.
+description: ONLY when instructions covering the current folder point to intent-flow (or the user asks explicitly). Intent above specs. Use when a new initiative or use case starts, a spec or major deliverable is created or functionally changed, work is reported finished, a use case is to be closed, or the user asks what a project does, why, or what is proven.
 ---
 
 # Intent flow
@@ -13,7 +13,7 @@ Intent ranks above spec: when they conflict, the spec is wrong. When a spec is s
 
 ## Where the documents live
 
-The pointer names the intent location and language. Where intent documents already exist, or the pointer links them, keep that layout and add new files beside them. Otherwise use the named location, or `docs/intent/` if none is named, with `intent.md`, `use-cases/UC-<nn>-<name>.md`, `evidence.md` and `ideas.md`, started from `templates/`. Confidential intents stay local: they go into no git repository, memory, knowledge base or web query. This rule covers what you write yourself: a session transcript that quotes them may still be archived automatically, so tell the user before working on confidential material if such an archive exists. Write content in the project's language; file names and status values stay as in `templates/`.
+The pointer names the intent location and language. Where intent documents already exist, or the pointer links them, keep that layout and add new files beside them. Otherwise use the named location, or `docs/intent/` if none is named, with `intent.md`, `use-cases/UC-<nn>-<name>.md`, `evidence.md` and `ideas.md`, started from `templates/`. Confidential intents stay local: they go into no git repository, memory, shared/external knowledge base or web query. A local, self-hosted single-user session archive on the user's own encrypted infrastructure is acceptable only if the user explicitly accepts it; otherwise a session transcript that quotes confidential material may still be archived automatically, so warn the user beforehand or configure a path exclusion. Write content in the project's language; file names and status values stay as in `templates/`.
 
 ## Triggers
 
@@ -27,13 +27,13 @@ The pointer names the intent location and language. Where intent documents alrea
 
 ## Owner's rights
 
-Only the owner (the user) approves an intent, changes it, drops a criterion or closes a use case, each recorded with date and reason. Everything an agent writes stays `proposed` until then.
+Only the owner (the user) approves an intent, changes it, drops a criterion or closes a use case. Everything an agent writes stays `proposed` until then. Record date and reason for approvals, scope or criterion changes, and rejections; do not force reason entries for routine micro-choices. Never bundle approval with running Scout or building a spec or deliverable in the same turn or option.
 
 ## Interview
 
 1. For an existing project, first draft from existing material. Every line cites its source or is marked `(proposal)`. A reason nobody stated stays an open question.
-2. Ask one question at a time: who needs which outcome; why now; success criteria; for each criterion the evidence that will count; constraints; non-goals; what is sacrificed first.
-3. Done when every criterion names its evidence type, open questions are listed, and the owner has approved or declined.
+2. Ask one question at a time: who needs which outcome; why now; success criteria; for each criterion the concrete evidence that will count; constraints; non-goals; what is sacrificed first. Do not offer a pre-recommended default for Outcome, Sacrificed first, or Evidence that will count — elicit the owner's own wording and verifiable check method.
+3. Done only when every criterion names a concrete, verifiable evidence method (not vague "occasional review" or "everyday observation"), no unresolved `(proposal)` or `(Vorschlag)` markers remain in approved sections, open questions do not leave approval criteria undefined, and the owner has explicitly approved or declined.
 
 ## Scout
 

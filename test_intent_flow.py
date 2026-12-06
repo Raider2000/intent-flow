@@ -38,6 +38,15 @@ class RepoTest(unittest.TestCase):
         text = (SKILL_DIR / "SKILL.md").read_text("utf-8")
         self.assertIn("session transcript", text)
 
+    def test_skill_frontmatter_restricts_triggering(self):
+        text = (SKILL_DIR / "SKILL.md").read_text("utf-8")
+        self.assertIn("ONLY when instructions covering the current folder point to intent-flow", text)
+
+    def test_skill_prevents_bundled_approval_and_unresolved_proposals(self):
+        text = (SKILL_DIR / "SKILL.md").read_text("utf-8")
+        self.assertIn("Never bundle approval", text)
+        self.assertIn("unresolved", text)
+
 
 class PublicTreeTest(unittest.TestCase):
     EXAMPLE = ROOT / "examples" / "tool-library"
@@ -72,6 +81,11 @@ class PublicTreeTest(unittest.TestCase):
         text = (ROOT / "LICENSE").read_text("utf-8")
         self.assertIn("MIT License", text)
         self.assertIn("Daniel Schmitt", text)
+
+    def test_example_pointer_matches_installer(self):
+        text = (self.EXAMPLE / "AGENTS.md").read_text("utf-8").replace("\r\n", "\n")
+        expected = f"{install.BEGIN}\n{install.pointer(None, 'docs/intent', 'English', False)}\n{install.END}\n"
+        self.assertEqual(text, expected)
 
 
 class InstallTest(unittest.TestCase):
@@ -114,7 +128,8 @@ class InstallTest(unittest.TestCase):
         install.install(self.home, project=project)
         text = (project / "AGENTS.md").read_text("utf-8")
         for part in ("intent-flow", "docs/intent", "English",
-                     "~/.claude/skills/intent-flow/SKILL.md"):
+                     "~/.claude/skills/intent-flow/SKILL.md",
+                     "closed (Check)", "proven (Map)"):
             self.assertIn(part, text)
         self.assertEqual((project / "CLAUDE.md").read_bytes(), b"@AGENTS.md\n")
         self.assertFalse(self.targets[0].exists())
@@ -142,6 +157,7 @@ class InstallTest(unittest.TestCase):
             text = target.read_text("utf-8")
             self.assertIn(f"only inside `{folder.resolve()}`", text)
             self.assertIn("never into git", text)
+            self.assertIn("shared/external knowledge bases", text)
         self.assertFalse((folder / "AGENTS.md").exists())
 
     def test_missing_directory_writes_nothing(self):
