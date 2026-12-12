@@ -19,5 +19,6 @@ Produce an accurate, live status view of what a project delivers, what is built,
    - **Use cases (Built vs. Proven):** for each UC: status (`proposed`/`approved`/`closed`), one-line outcome, what is built, and what is *actually proven* based strictly on recorded `met`/`partly`/`missed`/`not verifiable` verdicts.
    - **Direction A — Criteria without a spec, plan, or evidence:** intent/UC criteria that lack an implementing spec/deliverable or lack recorded evidence.
    - **Direction B — Specs, workflows, or deliverables without a use case:** existing specs/major artifacts not linked to any UC.
-   - **Hygiene warnings:** approved files still containing unresolved `(proposal)`/`(Vorschlag)` markers, criteria missing verifiable evidence types, or stale review dates.
-4. Keep existing document status values unchanged; `/intent-map` is strictly read-only unless `--save` is requested.
+   - **Hygiene warnings:** approved files still containing unresolved `(proposal)`/`(Vorschlag)` markers, criteria missing verifiable evidence types, or stale review dates; use cases whose approved parent intent is still `proposed`.
+4. If a saved map or status file exists, say whether it is stale and offer to retire it (and any pointer to it); never edit it silently.
+5. Keep existing document status values unchanged; `/intent-map` is strictly read-only unless `--save` is requested.

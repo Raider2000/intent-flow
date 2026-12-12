@@ -20,10 +20,12 @@ Run the audit in a **context that did not build the work**:
 ## Audit rules
 
 - **Read-only.** Never modify code or data during Check. If verifying a criterion requires a productive run, stop and ask the owner for explicit approval of that scope.
+- Rows written by anyone outside an isolated check, including the builder, carry `self-check` in the `Check` column. Add rows directly under the table header (no blank line), and put an interim "built, evidence open" note, dated, under the table rather than in a new section.
 - For each criterion in `UC-<nn>-<name>.md`, record one row in its `## Evidence` table (or legacy `evidence.md`):
   - **Criterion**: ID (`C1`, `C2`, …)
   - **Evidence (reference, date, version)**: concrete artifact/log/notes/count with date and commit/version. A claim is not evidence. Evidence of a *different type* than fixed upfront cannot silently pass as `met`—report the mismatch and mark `not verifiable` (or `partly` if partial upfront evidence exists).
   - **Strongest counter-argument**: the best case *against* the criterion being truly met (bias, sample size, missing condition, side effect). Mandatory on every row, even `met`.
   - **Verdict**: `met`, `partly`, `missed`, or `not verifiable`.
+  - **Check**: `isolated` or `self-check`.
 - **Separate Built vs. Proven:** Green unit/integration tests prove code, not the use case. Report what is built and what is intent-met separately.
 - **At most three Check rounds** per closing attempt; then present remaining open points to the owner, who decides whether to close (`Status: closed` with date and reason), fix, or drop a criterion.

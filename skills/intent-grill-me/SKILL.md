@@ -27,7 +27,7 @@ Clarify *why*, *who*, *constraints*, *sacrifices*, and *what evidence will prove
 
 Stay in `proposed` until **all** of these hold:
 - Every criterion names a concrete, verifiable evidence method.
-- No unresolved `(proposal)` or `(Vorschlag)` markers remain inside sections to be approved.
+- No unresolved `(proposal)` markers remain inside sections to be approved. An accepted proposal may keep a provenance tag (`accepted by owner, <date>`) and is listed in `## Decisions`; an untouched marker is not approval.
 - Open questions do not leave approval criteria or thresholds undefined.
 - The owner explicitly approves or declines. **Never bundle approval with running `/intent-scout` or building a spec or deliverable in the same turn or option.**
 - Record the approval date and reason in `## Decisions (date, reason)`.

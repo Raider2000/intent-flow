@@ -31,5 +31,5 @@ Looks, then reservations in advance.
 ## Use cases
 - [UC-01: Borrow a tool](use-cases/UC-01-borrow-a-tool.md)
 
-## Decisions (date, reason)
-- 2026-02-03: approved by Sam after the interview.
+## Decisions (date, origin, reason)
+- 2026-02-03, owner-stated: approved by Sam after the interview.

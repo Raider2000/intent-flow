@@ -16,4 +16,4 @@ Review by:
 ## Sacrificed first
 ## Open questions
 ## Use cases
-## Decisions (date, reason)
+## Decisions (date, origin, reason)

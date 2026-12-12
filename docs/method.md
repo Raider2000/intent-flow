@@ -1,5 +1,9 @@
 # The method
 
+## Where it fits
+
+Any work with an outcome someone cares about: software, helper scripts, team or organisational tasks, private projects, professional deliverables. Without code the use case is the acceptance contract; with code it sits above the specs.
+
 ## Why
 
 Agents build quickly from specs. A growing project then collects specs faster than anyone can keep in their head, and "all tests pass" starts to stand in for "this does what I needed". Intent Flow keeps the reason visible and separates three levels of verification:

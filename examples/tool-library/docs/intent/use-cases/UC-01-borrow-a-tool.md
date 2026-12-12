@@ -37,17 +37,17 @@ Decision points: a damaged tool is blocked until the volunteer clears it. Except
 
 Check of UC-01 by an isolated read-only subagent, 2026-03-20, version `a1b2c3d` (fictional).
 
-| Criterion | Evidence (reference, date, version) | Strongest counter-argument | Verdict |
-|---|---|---|---|
-| C1 | Notes on five neighbours, 2026-03-14, `a1b2c3d`: four under a minute, one needed help finding the QR code | The testers all knew the project already | partly |
-| C2 | Shelf count 2026-03-18 against the list: 41 of 42 match | The month included a volunteer reminding people daily | partly |
-| C3 | Automated test passes, 2026-03-20, `a1b2c3d` | The fixed evidence was a walkthrough; a test is a different type | not verifiable |
+| Criterion | Evidence (reference, date, version) | Strongest counter-argument | Verdict | Check |
+|---|---|---|---|---|
+| C1 | Notes on five neighbours, 2026-03-14, `a1b2c3d`: four under a minute, one needed help finding the QR code | The testers all knew the project already | partly | isolated |
+| C2 | Shelf count 2026-03-18 against the list: 41 of 42 match | The month included a volunteer reminding people daily | partly | isolated |
+| C3 | Automated test passes, 2026-03-20, `a1b2c3d` | The fixed evidence was a walkthrough; a test is a different type | not verifiable | isolated |
 
 Result: built, intent not yet met. Open for the owner: repeat C1 with newcomers, count again without reminders, do the C3 walkthrough.
 
 ## Open questions
 - Is a first name and house number enough to follow up?
 
-## Decisions (date, reason)
-- 2026-02-03: approved by Sam.
-- 2026-02-10: C3 added from the scout, because a broken ladder had been lent twice.
+## Decisions (date, origin, reason)
+- 2026-02-03, owner-stated: approved by Sam.
+- 2026-02-10, agent-recommended, owner followed: C3 added from the scout, because a broken ladder had been lent twice.
