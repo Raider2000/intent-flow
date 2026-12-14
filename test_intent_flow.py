@@ -92,9 +92,9 @@ class PublicTreeTest(unittest.TestCase):
 
     def test_no_machine_paths_or_intranet_hosts(self):
         for path in self.public_files():
-            text = path.read_text("utf-8")
-            for pattern in (r"[A-Z]:\\Users\\", r"\.intranet\."):
-                self.assertIsNone(re.search(pattern, text), f"{pattern} in {path}")
+            data = path.read_bytes()
+            for pattern in (rb"[A-Z]:\\Users\\", rb"\.intranet\."):
+                self.assertIsNone(re.search(pattern, data), f"{pattern} in {path}")
 
     def test_example_follows_templates_and_includes_spec(self):
         for template, document in self.DOCUMENTS.items():

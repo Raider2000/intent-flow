@@ -8,7 +8,7 @@ A tool that ranks projects by forecast volume puts a million units ahead of 80,0
 
 Intent Flow helps you tell a coding agent what outcome matters, agree on what would prove it, and choose the next task from the gaps. It works alongside your existing specs and tests. The method is plain Markdown, and the optional installer uses only the Python standard library.
 
-[Try the example](#try-it-without-installing-anything) · [Install the skills](#quick-start) · [Read the method](docs/method.md) · [Share a result](https://github.com/Raider2000/intent-flow/issues/new?template=field-report.md)
+[Watch the 42-second video](docs/media/Intent-Flow-Design-In.mp4) · [Try the example](#try-it-without-installing-anything) · [Install the skills](#quick-start) · [Read the method](docs/method.md) · [Share a result](https://github.com/Raider2000/intent-flow/issues/new?template=field-report.md)
 
 ## Try it without installing anything
 
