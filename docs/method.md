@@ -32,6 +32,7 @@ Each criterion has an ID and names, before any work starts, the concrete evidenc
 3. **Build.** Every spec or major deliverable names the use case and criterion it serves. Report "built" and "intent met" separately when work finishes.
 4. **Check (`/intent-check`).** Runs in an isolated read-only subagent (or a fresh session; otherwise explicitly labelled `self-check`) that did not build the work and does not receive the builder's narrative. Records per criterion in `## Evidence`: concrete evidence reference with date and version, the strongest counter-argument, and a verdict (`met`, `partly`, `missed`, `not verifiable`). At most three rounds; then the owner decides.
 5. **Map (`/intent-map`).** Ephemeral by default (printed in chat, not saved as a file that rots): scans actual files and recorded verdicts to show what each use case delivers, what is built vs. proven, and two-way gaps (criteria without a spec/evidence, specs without a use case).
+6. **Select (`/intent-next`).** Trace outcomes through completed specs to actual behaviour and evidence. Recommend one ready task with a check, then reassess after the next milestone. See the [selection rules](../skills/intent-next/SKILL.md).
 
 ## Who decides
 

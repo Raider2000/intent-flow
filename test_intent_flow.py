@@ -10,8 +10,8 @@ import install
 ROOT = Path(__file__).resolve().parent
 SKILLS_DIR = ROOT / "skills"
 CORE_SKILL_DIR = SKILLS_DIR / "intent-flow"
-EXPECTED_SKILLS = ("intent-flow", "intent-grill-me", "intent-scout", "intent-check", "intent-map")
-EXPLICIT_SKILLS = ("intent-grill-me", "intent-scout", "intent-check", "intent-map")
+EXPECTED_SKILLS = ("intent-flow", "intent-grill-me", "intent-scout", "intent-check", "intent-map", "intent-next")
+EXPLICIT_SKILLS = ("intent-grill-me", "intent-scout", "intent-check", "intent-map", "intent-next")
 
 
 class RepoTest(unittest.TestCase):
@@ -180,6 +180,7 @@ class InstallTest(unittest.TestCase):
             "/intent-scout",
             "/intent-check",
             "/intent-map",
+            "/intent-next",
         ):
             self.assertIn(part, text)
         self.assertEqual((project / "CLAUDE.md").read_bytes(), b"@AGENTS.md\n")

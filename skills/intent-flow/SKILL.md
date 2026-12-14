@@ -30,6 +30,7 @@ Confidential intents stay local: they go into no git repository, memory, shared/
 | Work reported finished | Name the affected criteria and their evidence state. Report "built" and "intent met" separately. |
 | User wants to close a use case | Run `/intent-check` (isolated read-only context). |
 | User asks what a project does or what is proven | Run `/intent-map` (ephemeral live view by default). |
+| User asks what to work on next, or project explicitly opts into milestone recommendations | Read the sibling `intent-next/SKILL.md` and select one task. Follow explicit tracking and execution policy. |
 
 ## Order and traceability
 

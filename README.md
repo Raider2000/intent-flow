@@ -19,7 +19,7 @@ Use case (opens with its intent)
 - **"Built" and "intent met" are reported separately.** Green tests prove code, not the use case.
 - **You own the intent.** Everything an agent writes stays `proposed` until you approve it—no bundled approvals or rubber-stamped defaults.
 
-## Five skills (1 passive guardrail + 4 explicit commands)
+## Six skills
 
 | Skill | Invocation | What it does | When |
 |---|---|---|---|
@@ -28,6 +28,15 @@ Use case (opens with its intent)
 | `/intent-scout` | Explicit | Fresh-eyes blind-spot pass (at most 5 proposals with effect, effort, source) | After approval, or before milestones |
 | `/intent-check` | Explicit | Isolated read-only subagent audits criteria against upfront evidence + strongest counter-argument | Closing a use case |
 | `/intent-map` | Explicit | Live, **ephemeral** two-way view of built vs. proven status and gaps (no stale file written by default) | Asking what a project does or proves |
+| [`/intent-next`](skills/intent-next/SKILL.md) | Explicit or project instruction | Select one action from current gaps and explain how to verify it | Choosing work or finishing a milestone |
+
+## Let the project suggest what comes next
+
+Run `/intent-next` once, or add this instruction to the project's AGENTS.md outside the managed block, within the intended project scope:
+
+> After completing a spec or milestone, and when picking up unassigned work, read the intent-next skill directly and apply it once. Append the highest-priority ready task, its source and acceptance check, or say what blocks progress. Recommend only unless a separate project rule enables execution.
+
+This runs inside an agent session. The project can specify priorities, permitted actions and review windows alongside the instruction. Existing installations can update the skills with `python install.py`. See the [worked example](examples/tool-library/next.md).
 
 ## Quick start
 
@@ -39,7 +48,7 @@ cd intent-flow
 python install.py --project /path/to/your/project
 ```
 
-This copies all five skills to both skill folders, adds a marked pointer block to the project's `AGENTS.md`, and creates a `CLAUDE.md` that imports it if there is none. Then open the project with your agent and run `/intent-grill-me`.
+This copies all six skills to both skill folders, adds a marked pointer block to the project's `AGENTS.md`, and creates a `CLAUDE.md` that imports it if there is none. Then open the project with your agent and run `/intent-grill-me`.
 
 Loading of the project pointer has been observed with the Claude Code and Antigravity command-line tools in a test project. In one temporary directory Claude Code did not load project instructions at all, so ask your agent once whether it sees the pointer. Other agents are untested.
 
@@ -49,7 +58,7 @@ The flow only applies where a pointer says so (or when you invoke a `/intent-*` 
 
 | Command | Effect |
 |---|---|
-| `python install.py` | Copy or update all five skills only |
+| `python install.py` | Copy or update all six skills only |
 | `--project DIR` | Enable the flow in `DIR` (creates `CLAUDE.md` with `@AGENTS.md` if missing) |
 | `--personal DIR` | Enable it for `DIR` in your own `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.gemini/GEMINI.md`. Use this when the folder's instruction files are shared with others |
 | `--intents PATH` | Where intent documents live (default `docs/intent`) |
@@ -84,3 +93,26 @@ An early experiment, in use on a few private projects since December 2026. Nothi
 ## License
 
 [MIT](LICENSE)
+
+## Follow a recommendation across milestones
+
+To opt in, add this line beside the project instruction above:
+
+> Enable local tracking for intent-next. Record decisions and delivery when they happen. Recheck active gaps at each completed milestone.
+
+History stays in a per-project SQLite file under `~/.intent-next/`, keyed by the absolute project path. It is local to this user and machine. Moving a checkout starts a separate history. Keep IDs opaque and use project documents for the underlying evidence. Two distinct milestones with the same unresolved gap trigger a review of the cause. Verification resets the count.
+
+For example, from a project root using the installed skill:
+
+```sh
+python ~/.agents/skills/intent-next/history.py --project . suggested UC-01/C2.1 T01 M01
+python ~/.agents/skills/intent-next/history.py --project . accepted UC-01/C2.1 T01 M01
+python ~/.agents/skills/intent-next/history.py --project . seen UC-01/C2.1 T01 M02
+python ~/.agents/skills/intent-next/history.py --project . report
+```
+
+To allow a narrow class of autonomous work, add an explicit instruction such as the following:
+
+> On free task selection, intent-next may start one owner-accepted local documentation correction with a link check. All other tasks require a separate assignment.
+
+The [execution rules](skills/intent-next/SKILL.md) require approved scope, a current acceptance decision and a check. A milestone report alone cannot start a chain of tasks.

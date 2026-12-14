@@ -1,7 +1,7 @@
 {
   "name": "intent-flow",
-  "version": "0.2.0",
-  "description": "Outcome-driven skill toolbox above specs: /intent-grill-me, /intent-scout, /intent-check, /intent-map, and the lightweight intent-flow guardrail.",
+  "version": "0.3.0",
+  "description": "Outcome-driven skill toolbox above specs: /intent-grill-me, /intent-scout, /intent-check, /intent-map, /intent-next, and the lightweight intent-flow guardrail.",
   "author": {
     "name": "Daniel Schmitt"
   },

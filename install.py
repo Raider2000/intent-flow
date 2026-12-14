@@ -36,7 +36,8 @@ def pointer(scope, intents, language, confidential):
 - a spec or major deliverable is created or functionally changed (name use case and criterion),
 - work is reported finished (report built vs. intent met separately),
 - a use case is to be closed (`/intent-check`),
-- you want a live status and gap view (`/intent-map`).
+- you want a live status and gap view (`/intent-map`),
+- you want the next task selected from current gaps (`/intent-next`).
 
 {storage}"""
 
