@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intent Flow · What should the agent do next?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b22;color:#eef6f4;font:18px/1.48 system-ui,sans-serif}main{max-width:980px;padding:4vh 5vw;margin:auto}header,footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}header,small,footer{font:14px/1.4 monospace;color:#aec4ca}strong,a{color:#7ee6bb}h1{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.04em;margin:28px 0 18px}h2{font-size:clamp(24px,3vw,34px);line-height:1.18;margin:12px 0}p{margin:10px 0}nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px}button{font:inherit;font-weight:600;cursor:pointer;background:transparent;color:inherit;border:1px solid #6c868d;border-radius:8px;padding:10px 16px}button[aria-pressed=true]{background:#7ee6bb;color:#102521;border-color:#7ee6bb}button:focus-visible{outline:3px solid #ffd687;outline-offset:3px}article{background:#1b303a;padding:clamp(18px,3vw,30px);border-left:4px solid #7ee6bb;border-radius:4px}footer{margin-top:24px}small{display:block}a{text-underline-offset:4px}
+</style>
+<main>
+<header><strong>INTENT FLOW / 0.3</strong><span>FICTIONAL CASE · SCRIPTED DEMO</span></header>
+<h1>Three tests pass.<br>What should the agent do next?</h1>
+<p>A tool library tested checkout, returns and blocking damaged tools. After four weeks, <strong>41 of 42</strong> items match the shelves. Nobody has walked through a damaged return.</p>
+<nav aria-label="Choose the project priority">
+<button aria-pressed="true" aria-controls="count">Reconcile inventory</button>
+<button aria-pressed="false" aria-controls="damage">Reopen safely</button>
+</nav>
+<div aria-live="polite">
+<article id="count">
+<small>UC-01 / C2 &nbsp; · &nbsp; PARTLY &nbsp; · &nbsp; LR-01 + LR-02</small>
+<h2>Trace the one mismatch.</h2>
+<p>Ask the volunteer to compare the item’s last checkout and return with the paper slips from the shed.</p>
+<p><strong>Record</strong> the first discrepancy or the missing observation. The count tells us something went wrong. It cannot tell us where.</p>
+</article>
+<article id="damage" hidden>
+<small>UC-01 / C3 &nbsp; · &nbsp; NOT VERIFIABLE &nbsp; · &nbsp; LR-02 + LR-03</small>
+<h2>Walk through a damaged return.</h2>
+<p>Have the volunteer mark a test item damaged, try to borrow it, then clear it and try again.</p>
+<p><strong>Record</strong> both results, the date and the version. Reopening depends on the volunteer seeing the block in practice. The automated test covers only the rule.</p>
+</article>
+</div>
+<footer><span>Same build. Same evidence. Change the priority above.</span><a href="https://github.com/Raider2000/intent-flow/tree/main/examples/tool-library">Run the skill yourself ↗</a></footer>
+</main>
+<script>
+const buttons = document.querySelectorAll('button')
+for (const button of buttons) {
+  button.onclick = () => {
+    for (const option of buttons) {
+      option.setAttribute('aria-pressed', String(option === button))
+      document.getElementById(option.getAttribute('aria-controls')).hidden = option !== button
+    }
+  }
+}
+</script>
+</html>

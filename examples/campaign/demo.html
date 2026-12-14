@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intent Flow · The missing handoff</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f6f7ff;background:radial-gradient(ellipse at 92% 0,#452989,transparent 58%),#0d0e20;min-height:100vh;font:19px/1.5 system-ui,sans-serif}main{max-width:970px;margin:auto;padding:5vh 5vw}header,nav,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header,small,footer{font:16px monospace;color:#c1bedb}b,a{color:#c6ff53}h1{font-size:clamp(38px,6vw,74px);line-height:1.04;letter-spacing:-.05em;margin:40px 0 24px}nav{justify-content:start}button{font:600 17px system-ui;color:inherit;padding:12px 19px;border:1px solid #827faf;border-radius:28px;background:transparent;cursor:pointer}button[aria-pressed=true]{background:#c6ff53;color:#0d0e20}section{margin:26px 0;background:#20203ccf;padding:26px;border-radius:22px}h2{font-size:clamp(24px,4vw,36px);line-height:1.12;margin:18px 0}#dots{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:22px 0}i{aspect-ratio:1.6;border-radius:3px;background:#a995ff}.intent i{background:#c6ff53}.intent i:nth-child(n+73){background:#ff7963}code{color:#c6ff53;font-size:.88em}p{margin:12px 0}a{font-size:16px}
+</style>
+<main><header><b>/// Intent Flow</b> FICTIONAL B2B LAUNCH</header>
+<h1>120 demo requests.<br>Did the launch work?</h1>
+<nav aria-label="Evidence available"><button aria-pressed="true">Form spec</button><button aria-pressed="false">+ Marketing intent</button><button aria-pressed="false">+ Routing log</button></nav>
+<section aria-live="polite">
+<small id="metric">120 / 120 SAVED AND ACKNOWLEDGED</small><div id="dots" aria-hidden="true"></div>
+<article><h2>The form passed every check.</h2><p>Region was optional. Every submission reached the CRM and triggered a confirmation.</p><p><b>Open question</b> · Who follows up?</p></article>
+<article hidden><h2>48 requests had no owner after an hour.</h2><p>Marketing and sales agreed that every request should reach a salesperson within 60 minutes. The CRM timestamps show only 72 did.</p><p><b>Next</b> · Inspect the routing log before changing the form.</p></article>
+<article hidden><h2>Keep region optional. Fix the handoff.</h2><p>The router skipped all 48 requests with a blank region. Sales already approved a duty rep for those cases.</p><p><code>assert route(region=None).owner == on_call</code></p><p><b>Engineering</b> · Add the failing test and implement the fallback. Preserve normal territory routing.</p><p><b>Sales</b> · Check the 48 overdue requests. Verify ownership within an hour for the next 120. That result is still pending.</p></article>
+</section>
+<footer>Scripted walkthrough <a href="README.md">Run the skill with your own agent →</a></footer></main>
+<script>
+const dots=document.querySelector('#dots'), buttons=document.querySelectorAll('button')
+for(let i=0;i<120;i++)dots.append(document.createElement('i'))
+buttons.forEach((button,index)=>button.onclick=()=>{
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+ document.querySelectorAll('article').forEach((a,i)=>a.hidden=i!==index)
+ dots.classList.toggle('intent',index>0)
+ document.querySelector('#metric').textContent=['120 / 120 SAVED AND ACKNOWLEDGED','72 ASSIGNED IN TIME · 48 UNASSIGNED','48 SKIPPED · REGION BLANK'][index]
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ Array.from(dots.children).forEach((dot,i)=>dot.animate([{opacity:.25},{opacity:1}],{duration:270,delay:i*3}))
+})
+</script></html>

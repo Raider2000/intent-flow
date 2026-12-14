@@ -1,9 +1,41 @@
 # Intent Flow
 
-A lightweight, composable skill toolbox for intent-driven development with AI coding agents.
+**What should your coding agent do after the tests pass?**
 
-> **Green tests prove code. Code review proves the spec. Nothing proves the outcome.**  
-> Intent Flow adds the outcome layer above your specs—and checks real-world evidence before anyone calls it done.
+**One applications engineer. Two customers. Which visit would you recommend?**
+
+A tool that ranks projects by forecast volume puts a million units ahead of 80,000. But the larger project has already frozen its component choice. The smaller team needs a measurement before Friday’s design review. The right ranking depends on the decision you need to make.
+
+Intent Flow helps you tell a coding agent what outcome matters, agree on what would prove it, and choose the next task from the gaps. It works alongside your existing specs and tests. The method is plain Markdown, and the optional installer uses only the Python standard library.
+
+[Try the example](#try-it-without-installing-anything) · [Install the skills](#quick-start) · [Read the method](docs/method.md) · [Share a result](https://github.com/Raider2000/intent-flow/issues/new?template=field-report.md)
+
+## Try it without installing anything
+
+Try this fictional case in a fresh conversation.
+
+```text
+We have one applications engineer available on Wednesday.
+Our tool ranks projects by annual unit forecast. A forecasts
+1,000,000 units. B forecasts 80,000. The sorting tests pass.
+
+Our goal is to help a customer make a component choice while
+it is still open. A has frozen its choice. B needs a bench
+measurement before Friday’s design review.
+
+Which visit would you recommend? What should the tool do if
+B’s design status is unknown? Propose one regression test and
+one question to ask after the review.
+```
+
+<details>
+<summary>What the intent changes</summary>
+
+Recommend B for the visit. Keep A in the volume forecast. The two views serve different decisions. If B’s status is unknown, ask whether the decision is still open before booking. Test that missing information triggers clarification. After the review, ask whether the customer actually used the measurement. Passing the test cannot establish that.
+
+</details>
+
+[Run the full skill on the customer visit](examples/customer-visit/README.md) · [B2B campaign handoff](examples/campaign/README.md) · [Neighbourhood tool library](examples/tool-library/README.md)
 
 ## The idea
 

@@ -2,7 +2,22 @@
 
 Everything here is fictional: the project, the people, the numbers and the evidence. It shows the 2-file document layout partway through, after one build and one Check.
 
-Read in this order:
+Download [the interactive demo](demo.html) and open it locally to switch priorities. It shows two scripted answers. The steps below run your own agent.
+
+## Run the selector without installing skills
+
+From the repository root, paste this into an agent that can read local files. Give it a fresh session so it has no prior answer.
+
+```text
+Read skills/intent-flow/SKILL.md and skills/intent-next/SKILL.md.
+Apply intent-next to examples/tool-library only. Use its AGENTS.md
+and docs/ as the project sources. Do not read next.md or the root
+README. Recommend one task and cite its evidence. Stay read-only.
+```
+
+Compare the result with [one worked answer](next.md). Then tell the agent that damaged returns take priority before reopening. Does it change its recommendation and explain why?
+
+## Inspect the sources
 
 1. [Pointer](AGENTS.md): how the project takes part
 2. [Shared intent](docs/intent/intent.md)
