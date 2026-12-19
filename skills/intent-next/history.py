@@ -48,19 +48,28 @@ def record(db, gap, task, cycle, event):
 
 
 def report(db):
-    tasks, cycles = {}, {}
+    tasks, observations = {}, {}
+
+    def snapshot(row):
+        cycles = observations[row["gap"]]
+        row.update(cycles=len(cycles), last_observed_cycle=next(reversed(cycles), None),
+                   recurring=bool(TRANSITIONS[row["state"]]) and len(cycles) >= 2)
+
     for gap, task, cycle, event, date in db.execute(
             "SELECT gap,task,cycle,event,recorded FROM events ORDER BY id"):
-        if event == "verified":
-            cycles[gap] = set()
+        cycles = observations.setdefault(gap, {})
         if event in ("suggested", "seen"):
-            cycles.setdefault(gap, set()).add(cycle)
+            cycles.pop(cycle, None)
+            cycles[cycle] = None
         if event != "seen":
             tasks[gap, task] = dict(gap=gap, task=task, state=event, updated=date)
+            if not TRANSITIONS[event]:
+                snapshot(tasks[gap, task])
+        if event == "verified":
+            cycles.clear()
     for row in tasks.values():
-        n = len(cycles[row["gap"]])
-        row.update(cycles=n, recurring=n >= 2 and row["state"] in
-                   ("suggested", "accepted", "started", "implemented"))
+        if TRANSITIONS[row["state"]]:
+            snapshot(row)
     return list(tasks.values())
 
 

@@ -143,6 +143,8 @@ python ~/.agents/skills/intent-next/history.py --project . seen UC-01/C2.1 T01 M
 python ~/.agents/skills/intent-next/history.py --project . report
 ```
 
+In this example the task remains `accepted`. The report shows two distinct milestones, `last_observed_cycle: M02` and `recurring: true`. The `updated` timestamp tracks the task decision or delivery state. Closed tasks retain the gap counts at closure. Verification starts a fresh count for the gap.
+
 To allow a narrow class of autonomous work, add an explicit instruction such as the following:
 
 > On free task selection, intent-next may start one owner-accepted local documentation correction with a link check. All other tasks require a separate assignment.

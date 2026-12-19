@@ -42,6 +42,26 @@ class HistoryTests(unittest.TestCase):
         self.event("suggested", "M3", "T2")
         self.assertEqual(self.rows()[1]["cycles"], 1)
 
+    def test_closed_task_keeps_its_own_gap_history(self):
+        for event in ("suggested", "accepted", "implemented"):
+            self.event(event)
+        self.event("seen", "M2")
+        self.event("verified", "M2")
+        self.event("suggested", "M3", "T2")
+        closed, active = self.rows()
+        self.assertEqual((closed["cycles"], closed["last_observed_cycle"]), (2, "M2"))
+        self.assertFalse(closed["recurring"])
+        self.assertEqual((active["cycles"], active["last_observed_cycle"]), (1, "M3"))
+
+    def test_observations_are_shared_only_while_active(self):
+        self.event("suggested")
+        self.event("suggested", task="T2")
+        self.event("seen", "M2", "T2")
+        self.event("rejected", "M2")
+        self.event("seen", "M3", "T2")
+        self.assertEqual([(r["cycles"], r["last_observed_cycle"]) for r in self.rows()],
+                         [(2, "M2"), (3, "M3")])
+
     def test_rejection_and_changed_remedy(self):
         self.event("suggested")
         self.event("rejected")

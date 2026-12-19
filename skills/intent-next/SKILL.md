@@ -31,6 +31,8 @@ Return one **Next** and at most two alternatives. For each give the intent â†
 
 ## Local tracking (project opt-in)
 
+After a handoff, check whether the milestone recommendation is still pending. Reconcile `started` tasks with actual work before retrying and look for the agreed outcome evidence on `implemented` tasks. Compare `last_observed_cycle` with the current milestone to avoid duplicate observations. It tracks the gap across remedies. Closed rows preserve counts at closure. Use `log` to distinguish a missing observation from a missing decision.
+
 When instructed to track locally, run `python "<this skill directory>/history.py" --project "<absolute project root>" report` first. Use the same root every time. For each event replace `report` with `EVENT GAP TASK CYCLE`. Use opaque IDs only. Never pass descriptions, names, data or secrets. Use the same gap ID for the same unmet criterion and failure mode (e.g. UC-01/C2.1), a stable task ID (T01) for one remedy and a milestone ID (M01 or a completed spec revision). Use `log` for dated transitions. Report the task ID with the recommendation.
 
 - Record a new winner as `suggested`. Record `accepted` or `rejected` only from an explicit owner decision about that task. When the owner responds, reconcile the decision before ranking. Never infer acceptance from silence or approval of a use case.
