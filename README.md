@@ -117,6 +117,7 @@ Intent Flow has zero external dependencies and composes cleanly above [mattpococ
 - [The skills](skills/) and [templates](skills/intent-flow/templates)
 - Plugin manifest: [.claude-plugin/plugin.json](.claude-plugin/plugin.json)
 - Tests: `python -m unittest -v`
+- For Intent Next changes, run the [five-case regression benchmark](benchmarks/five/README.md#regression-check). The offline tests exercise the harness. A fresh model comparison requires separate CLI runs and grading.
 
 ## Confidential work
 

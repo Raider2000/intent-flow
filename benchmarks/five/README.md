@@ -52,6 +52,27 @@ separately as a rough length check. Markdown formatting counts toward it.
 python score.py ../../private/five-new
 ```
 
+## Regression check
+
+Run `python -m unittest -v` from the repository root for offline coverage.
+For changes to Intent Next recommendations, also run a fresh batch and
+grade it as above. From this directory run
+
+```sh
+python score.py ../../private/five-new --check
+```
+
+The command exits nonzero if either agent's skill score falls below its
+[initial score](reference.json) on any case. Improvements elsewhere cannot
+cancel a drop. Baselines and response lengths are diagnostic. Equal scores
+can hide different omissions, so inspect the missed checks too.
+
+Treat a drop as a review signal. Check the grading, model versions and
+case wording, then repeat the affected comparison before attributing a
+change to the skill. Keep the original reference unless a reviewed change
+to the cases or models justifies a new benchmark. Replaying a saved batch
+checks the scorer only. It cannot evaluate an edited skill.
+
 ## Initial results · 19 December 2026
 
 | Case | Claude baseline | Claude skill | Codex baseline | Codex skill |

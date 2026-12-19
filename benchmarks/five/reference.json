@@ -1,0 +1,7 @@
+{
+  "ferry": {"Claude": 6, "Codex": 8},
+  "kiln": {"Claude": 8, "Codex": 8},
+  "museum": {"Claude": 8, "Codex": 7},
+  "orchard": {"Claude": 8, "Codex": 8},
+  "theatre": {"Claude": 7, "Codex": 8}
+}
