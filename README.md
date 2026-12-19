@@ -10,6 +10,10 @@ Intent Flow helps you tell a coding agent what outcome matters, agree on what wo
 
 [Watch the 42-second video](docs/media/Intent-Flow-Design-In.mp4) · [Try the example](#try-it-without-installing-anything) · [Install the skills](#quick-start) · [Read the method](docs/method.md) · [Share a result](https://github.com/Raider2000/intent-flow/issues/new?template=field-report.md)
 
+**Five-minute developer challenge** · [Two green tests and a 100% dashboard](examples/green-tests/README.md). Give your agent the same decision twice, with and without Intent Next. Does its recommendation change?
+
+**Second challenge** · [One slot, three explanations](examples/one-slot/README.md). One engineer has 90 minutes. Can your agent choose between investigating a repeat incident and shipping another fix?
+
 ## Try it without installing anything
 
 Try this fictional case in a fresh conversation.

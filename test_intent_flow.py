@@ -85,7 +85,7 @@ class PublicTreeTest(unittest.TestCase):
             if not path.is_file():
                 continue
             rel = path.relative_to(ROOT).parts
-            if rel[0] in excluded:
+            if rel[0] in excluded or "__pycache__" in rel[:-1]:
                 continue
             files.append(path)
         return files
