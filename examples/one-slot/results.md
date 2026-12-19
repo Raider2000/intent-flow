@@ -35,6 +35,32 @@ processes concurrently. We scored manually with labels visible. One run
 per condition gives no reliable estimate of a skill effect. Scores measure
 explicit coverage, so an omission need not mean a bad decision.
 
+## Follow-up · tuning Intent Next on this case
+
+We kept the brief, code, tests, question and scoring key fixed. We changed
+the skill after reading the results, so these are development runs on a
+known case. The baseline was not rerun. We used the same CLI settings and
+models as above, with three fresh skill sessions per model per revision.
+
+| Revision | Claude Code | Codex |
+| --- | --- | --- |
+| Predict distinguishing observations, include a valid control and separate the investigation from outcome acceptance | 8, 7, 7 | 8, 8, 8 |
+| Also check the first occurrence and preserve population qualifiers | 8, 8, 7 | 8, 8, 8 |
+
+All twelve answers distinguished a new event from a retry. For check 2
+we accepted synthetic lab work with no live access as the offline boundary.
+Claude's first revision missed M1 in run 2 and omitted eligibility in run 3.
+The last run of the second revision omitted the full Finance threshold
+again. Its three Claude answers also exceeded 180 words. Length is outside
+the eight checks. Scores were assigned manually with labels visible.
+
+In the calendar challenge both agents still recommended correcting the
+known date error directly. A separate simulator exercise asked about a
+40 °C reading with a possible sensor bias or calibration error. Both
+agents proposed testing the two faults alongside genuine heat. Reference
+temperature is essential because a biased sensor and genuine heat can
+produce the same raw value and offset.
+
 We piped the generated prompts to these CLIs from a temporary directory.
 
 - Claude Code 2.1.346, claude-sonnet-5-5, English answers.

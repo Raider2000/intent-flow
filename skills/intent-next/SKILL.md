@@ -29,6 +29,20 @@ Apply explicit project priorities and constraints first. Separate blocked work a
 
 Return one **Next** and at most two alternatives. For each give the intent â†’ UC/criterion â†’ source chain, built vs proven, concrete action, actor, acceptance check and reason for its rank. Mention material blockers or uninspected areas. If nothing is ready, say so and give the next trigger if known. In automatic mode append only the winner and material blockers to the completion report. Do not create tickets, approve, close, schedule or start a second task. Follow the limits below. Recompute from live sources on the next trigger.
 
+### When several causes fit the same observation
+
+Make the next task a bounded investigation. Trace each plausible path through the implementation. Show which information the recorded evidence lost and what therefore remains unknown. Give a compact comparison for the investigator:
+
+- For each competing cause, predict specific field values or relationships that would distinguish it from the others. Naming fields alone is insufficient.
+- Include a valid lookalike as a control. State the correct result for each case, including what a future fix must preserve.
+- Define success for this investigation as reproducing and distinguishing the paths within the allowed environment. Leave remediation for a later decision. Reproduction alone cannot identify a past incident.
+
+### Before answering
+
+Count distinct milestones from the first confirmed observation through the latest since verification, including the original occurrence. Check the count against the source IDs. Distinguish disputed reports from confirmed failures. Do not invent tracking IDs when tracking is off.
+
+Respect the word budget. Use short lines for priority and material exclusions (especially work already owned by others), action, immediate check and outcome acceptance. Drop optional alternatives and process commentary first. Preserve the agreed decision maker, exact population qualifiers, observation window and pass threshold wherever specified. Never invent missing terms.
+
 ## Local tracking (project opt-in)
 
 After a handoff, check whether the milestone recommendation is still pending. Reconcile `started` tasks with actual work before retrying and look for the agreed outcome evidence on `implemented` tasks. Compare `last_observed_cycle` with the current milestone to avoid duplicate observations. It tracks the gap across remedies. Closed rows preserve counts at closure. Use `log` to distinguish a missing observation from a missing decision.
