@@ -54,6 +54,8 @@ When instructed to track locally, run `python "<this skill directory>/history.py
 - On each completed development milestone recheck all active gaps. Record `seen` only for confirmed persistent gaps. Repeated prompts, time passing and unrelated commits do not create cycles. For two or more distinct cycles since verification, flag recurrence, state the count and investigate the cause or propose a different approach before repeating work. Prefer recurring gaps among otherwise equal candidates. Do not inflate counts for several remedies in one cycle.
 - If the history is unavailable, ambiguous or conflicts with current evidence, report the discrepancy and recommend only. Local history never overrides the owner's decisions or the project's evidence.
 
+For projects tracking locally, check `impact.py --project ROOT status` with Python alongside the history report. Only if enabled, follow [IMPACT.md](IMPACT.md) at each milestone and before verification. Observations never change decisions or permissions.
+
 ## Bounded execution (separate project opt-in)
 
 Default is recommend only. Execute at most one task on an explicitly enabled trigger when **all** conditions hold: the exact recommendation is accepted and still ready, the applicable intent and use case are approved, the project explicitly allows this type of reversible local work, the acceptance check is defined, and there is no conflicting work or missing authority. A request for suggestions, review or status alone never triggers work. Recheck these conditions immediately before starting.
