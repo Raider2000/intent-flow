@@ -1,6 +1,18 @@
+<img src=".claude-plugin/icon.png" width="84" height="84" align="right" alt="Intent Flow">
+
 # Intent Flow
 
 **What should your coding agent do after the tests pass?**
+
+Six open-source skills for Claude Code and Codex. Ask what to work on next and get a recommendation tied to the user's goal, the evidence and a concrete acceptance check.
+
+Install in your current project with Node.js 22.20+ and Git. Choose the skills and agents in the interactive prompts.
+
+```sh
+npx skills@1.12.2 add Raider2000/intent-flow
+```
+
+[Claude Code and Codex plugins](#quick-start) · [Try without installing](#try-it-without-installing-anything) · [Five-case benchmark](benchmarks/five/README.md) · [Release notes](docs/releases/0.4.0.md)
 
 **One applications engineer. Two customers. Which visit would you recommend?**
 
@@ -76,7 +88,41 @@ This runs inside an agent session. The project can specify priorities, permitted
 
 ## Quick start
 
-You need Python 3 and an agent that loads skills from `~/.claude/skills` or `~/.agents/skills` (or Claude Code plugin support via `.claude-plugin/plugin.json`).
+Choose one installation method to avoid duplicate skills. Use all six for workflows that reference sibling skills. Automatic project guidance needs an explicit project instruction. The optional local history and impact tools use Python 3.
+
+### Claude Code plugin
+
+Run these commands in a terminal, then restart Claude Code.
+
+```sh
+claude plugin marketplace add Raider2000/intent-flow
+claude plugin install intent-flow@intent-flow-tools
+```
+
+In Claude Code try `/intent-flow:intent-next`. The plugin prefix applies to the other commands in this guide too. With directly installed skills use `/intent-next`.
+
+### Codex plugin
+
+```sh
+codex plugin marketplace add https://github.com/Raider2000/intent-flow.git
+codex plugin add intent-flow@intent-flow-tools
+```
+
+Start a new session and select Intent Next from the skills list. You can also ask Codex to use the Intent Next skill explicitly.
+
+### Project-local copies or a single prompt
+
+To install copies for both agents, run the following in a fresh project. The command accepts the install prompts automatically. Omit `-y` to review changes first.
+
+```sh
+npx skills@1.12.2 add Raider2000/intent-flow --skill '*' --agent claude-code codex --copy -y
+```
+
+To print just the Intent Next instructions without installing the skill, run `npx skills@1.12.2 use Raider2000/intent-flow@intent-next`. Paste the output and your project question into a fresh conversation.
+
+### Python installer with project guidance
+
+Use Python 3 to install the skills for your user and configure an existing project.
 
 ```bash
 git clone https://github.com/Raider2000/intent-flow.git
@@ -117,6 +163,7 @@ Intent Flow has zero external dependencies and composes cleanly above [mattpococ
 - [The skills](skills/) and [templates](skills/intent-flow/templates)
 - Plugin manifest: [.claude-plugin/plugin.json](.claude-plugin/plugin.json)
 - Tests: `python -m unittest -v`
+- With both CLIs on PATH, run `python tools/check_distribution.py` to install into temporary profiles and compare the installed files. Add `--remote` to check GitHub's default branch against this checkout. Use `--codex PATH` for a standalone Codex binary.
 - For Intent Next changes, run the [five-case regression benchmark](benchmarks/five/README.md#regression-check). The offline tests exercise the harness. A fresh model comparison requires separate CLI runs and grading.
 
 ## Confidential work

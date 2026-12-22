@@ -1,0 +1,16 @@
+{
+  "name": "intent-flow-tools",
+  "owner": {
+    "name": "Daniel Schmitt"
+  },
+  "plugins": [
+    {
+      "name": "intent-flow",
+      "source": "./",
+      "description": "Outcome-driven development with coding agents"
+    }
+  ],
+  "metadata": {
+    "description": "Skills for defining goals and checking outcome evidence"
+  }
+}

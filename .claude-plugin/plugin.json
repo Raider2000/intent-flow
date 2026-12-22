@@ -1,7 +1,7 @@
 {
   "name": "intent-flow",
-  "version": "0.3.0",
-  "description": "Outcome-driven skill toolbox above specs: /intent-grill-me, /intent-scout, /intent-check, /intent-map, /intent-next, and the lightweight intent-flow guardrail.",
+  "version": "0.4.0",
+  "description": "Six skills to define success, find blind spots, check outcome evidence and choose the next task.",
   "author": {
     "name": "Daniel Schmitt"
   },
