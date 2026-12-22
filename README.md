@@ -14,6 +14,8 @@ npx skills@1.12.2 add Raider2000/intent-flow
 
 [Claude Code and Codex plugins](#quick-start) · [Try without installing](#try-it-without-installing-anything) · [Five-case benchmark](benchmarks/five/README.md) · [Release notes](docs/releases/0.4.0.md)
 
+Looking for the instructions-only directory edition? See the [Claude package](https://github.com/Raider2000/intent-flow/tree/directory-v0.4.0), [OpenAI package](https://github.com/Raider2000/intent-flow/tree/directory-openai-v0.4.0) and [privacy notice](docs/privacy-directory.md). These packages omit the local Python tracker and automatic follow-up execution.
+
 **One applications engineer. Two customers. Which visit would you recommend?**
 
 A tool that ranks projects by forecast volume puts a million units ahead of 80,000. But the larger project has already frozen its component choice. The smaller team needs a measurement before Friday’s design review. The right ranking depends on the decision you need to make.
