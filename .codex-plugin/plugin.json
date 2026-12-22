@@ -1,0 +1,42 @@
+{
+  "name": "intent-flow",
+  "version": "0.4.0",
+  "description": "Define success criteria, compare delivered work with evidence and choose the next task. Six skills for project teams.",
+  "author": {
+    "name": "Daniel Schmitt"
+  },
+  "homepage": "https://github.com/Raider2000/intent-flow",
+  "repository": "https://github.com/Raider2000/intent-flow",
+  "license": "MIT",
+  "keywords": [
+    "project-planning",
+    "acceptance-criteria",
+    "evidence",
+    "software-development"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Intent Flow",
+    "shortDescription": "Plan and verify project goals",
+    "longDescription": "For developers and project leads. Turn a brief into acceptance criteria, identify missing evidence, and choose one next task. Compare what shipped with what users needed. Provide a brief or authorize access to project files. Decisions stay with you. No background tracking, automatic implementation or external accounts.",
+    "developerName": "Daniel Schmitt",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Define success criteria",
+      "Review evidence",
+      "Prioritize next steps"
+    ],
+    "websiteURL": "https://github.com/Raider2000/intent-flow",
+    "supportURL": "https://github.com/Raider2000/intent-flow/issues",
+    "brandColor": "#081E2C",
+    "brandColorDark": "#76F3CB",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "defaultPrompt": [
+      "Help me define measurable success for a feature before I write the spec.",
+      "Compare my project goals with the evidence and flag what remains unproven.",
+      "Recommend one next task and explain how I can verify the result."
+    ],
+    "privacyPolicyURL": "https://github.com/Raider2000/intent-flow/blob/main/docs/privacy-directory.md"
+  }
+}
