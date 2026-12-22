@@ -1,0 +1,20 @@
+{
+  "name": "intent-flow",
+  "version": "0.4.0",
+  "description": "Define success criteria, compare delivered work with evidence and choose the next task. Six skills for project teams.",
+  "author": {
+    "name": "Daniel Schmitt"
+  },
+  "homepage": "https://github.com/Raider2000/intent-flow",
+  "repository": "https://github.com/Raider2000/intent-flow",
+  "license": "MIT",
+  "keywords": [
+    "intent-driven-development",
+    "spec-driven-development",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "ai-coding"
+  ],
+  "skills": "./skills/"
+}
