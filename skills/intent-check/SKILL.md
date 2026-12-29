@@ -13,11 +13,11 @@ Verify whether the **real-world outcome** of a use case was actually met—not m
 ## Isolation rule
 
 Run the audit in a **context that did not build the work**:
-1. When subagent tools are available, spawn a **read-only reviewer subagent** and pass **only**:
+1. Run the audit in a separate **read-only review context** (such as a fresh conversation) and pass **only**:
    - `intent.md` (if present) and `UC-<nn>-<name>.md`
-   - Raw evidence files/paths, git commit/tag/version, and test/run outputs
+   - Raw evidence files/paths, commit, tag, or version, and test/run outputs
    - Do **not** pass the builder's narrative, handoff justification, or summary of why criteria are met.
-2. If no subagent tool is available, ask the user to run `/intent-flow:intent-check` in a fresh conversation, or—if the user explicitly wants it in the current session—proceed and clearly label the result a **`self-check`**.
+2. If a separate review context is unavailable—or if the user explicitly wants the review in the current session—proceed and clearly label the result a **`self-check`**.
 
 ## Audit rules
 

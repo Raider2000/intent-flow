@@ -12,10 +12,10 @@ Produce an accurate, live status view of what a project delivers, what is built,
 
 ## Rules
 
-1. **Ephemeral by default.** Print the map directly in the conversation. Do **not** create or overwrite a static `map.md` or `use-cases/README.md` unless the user explicitly asks to save it (e.g. `--save`), because static maps go stale as soon as the next commit lands.
+1. **Ephemeral by default.** Print the map directly in the conversation. Do **not** create or overwrite a static `map.md` or `use-cases/README.md` unless the user explicitly asks to save it, because static maps go stale as soon as the next commit lands.
 2. **Read actual sources, never stale status notes.** Inspect:
    - `intent.md` (if present) and all `UC-*.md` files
-   - Linked specs, playbooks, plans, workflows, and test/check scripts
+   - Linked specs, playbooks, plans, workflows, and test/check suites
    - Recorded rows in `## Evidence` (or legacy `evidence.md`)
 3. **Output four concise sections in plain language:**
    - **Use cases (Built vs. Proven):** for each UC: status (`proposed`/`approved`/`closed`), one-line outcome, what is built, and what is *actually proven* based strictly on recorded `met`/`partly`/`missed`/`not verifiable` verdicts.
@@ -23,4 +23,4 @@ Produce an accurate, live status view of what a project delivers, what is built,
    - **Direction B — Specs, workflows, or deliverables without a use case:** existing specs/major artifacts not linked to any UC.
    - **Hygiene warnings:** approved files still containing unresolved `(proposal)`/`(Vorschlag)` markers, criteria missing verifiable evidence types, or stale review dates; use cases whose approved parent intent is still `proposed`.
 4. If a saved map or status file exists, say whether it is stale and offer to retire it (and any pointer to it); never edit it silently.
-5. Keep existing document status values unchanged; `/intent-flow:intent-map` is strictly read-only unless `--save` is requested.
+5. Keep existing document status values unchanged; `/intent-flow:intent-map` is strictly read-only unless the user explicitly asks to save it.

@@ -19,7 +19,7 @@ Look for a comparison of both stalls and normal playback. Total latency alone ca
 
 ## Data and permissions
 
-The skills use the project material you supply or authorize the host to read. Provide a short redacted brief if file access is unavailable. The host can draft or update project documents with your permission. You decide what to approve. The directory edition includes instructions and templates only. It has no scripts, telemetry, external services, account requirements, background execution or persistent task tracker. Host processing and retention still apply. Avoid sharing confidential information in public support requests.
+The skills use the project material you supply or authorize the host to read. Provide a short redacted brief if file access is unavailable. The host can draft or update project documents with your permission. You decide what to approve. The directory edition includes instructions and templates only. It has no executable code, telemetry, external services, account requirements, background execution or persistent task tracker. Host processing and retention still apply. Avoid sharing confidential information in public support requests.
 
 Free under the MIT license. [Project](https://github.com/Raider2000/intent-flow) · [Support](https://github.com/Raider2000/intent-flow/issues) · [Privacy](https://github.com/Raider2000/intent-flow/blob/main/docs/privacy-directory.md)
 
